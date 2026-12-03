@@ -1,0 +1,9 @@
+name: au10tix_flutter_sdk_workspace
+description: Workspace root for Au10tix Flutter SDK monorepo.
+publish_to: none
+
+environment:
+  sdk: ">=2.18.0 <4.0.0"
+
+dev_dependencies:
+  melos: ^6.3.2

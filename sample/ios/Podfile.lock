@@ -1,0 +1,145 @@
+PODS:
+  - Au10tixBaseUI (4.8.0):
+    - Au10tixCore
+  - Au10tixCore (4.8.0)
+  - Au10tixDetectorManager (4.8.0):
+    - Au10tixCore
+  - Au10tixLocalDataInferenceKit (4.8.0):
+    - Au10tixCore
+  - Au10tixNFCPassportKit (4.8.0):
+    - Au10tixCore
+    - Au10tixSourceManager
+    - OpenSSL-Universal (~> 1.1.2300)
+  - Au10tixNFCPassportUI (4.8.0):
+    - Au10tixBaseUI
+    - Au10tixNFCPassportKit
+  - Au10tixPassiveFaceLivenessKit (4.8.0):
+    - Au10tixCore
+    - Au10tixDetectorManager
+    - Au10tixSourceManager
+  - Au10tixPassiveFaceLivenessUI (4.8.0):
+    - Au10tixBaseUI
+    - Au10tixPassiveFaceLivenessKit
+  - Au10tixProofOfAddressUI (4.8.0):
+    - Au10tixBaseUI
+    - Au10tixSmartDocumentCaptureKit
+  - Au10tixSmartDocumentCaptureKit (4.8.0):
+    - Au10tixCore
+    - Au10tixSourceManager
+  - Au10tixSmartDocumentCaptureUI (4.8.0):
+    - Au10tixBaseUI
+    - Au10tixSmartDocumentCaptureKit
+  - Au10tixSourceManager (4.8.0):
+    - Au10tixCore
+  - Au10tixVoiceConsentUI (4.8.0):
+    - Au10tixBaseUI
+    - Au10tixCore
+    - Au10tixSourceManager
+  - Flutter (1.0.0)
+  - image_picker_ios (0.0.1):
+    - Flutter
+  - OpenSSL-Universal (1.1.2301)
+  - permission_handler_apple (9.3.0):
+    - Flutter
+  - sdk_core_flutter (0.0.1):
+    - Au10tixBaseUI (= 4.8.0)
+    - Au10tixCore (= 4.8.0)
+    - Au10tixDetectorManager (= 4.8.0)
+    - Au10tixSourceManager (= 4.8.0)
+    - Flutter
+  - sdk_nfc_flutter (0.0.1):
+    - Au10tixNFCPassportKit (= 4.8.0)
+    - Au10tixNFCPassportUI (= 4.8.0)
+    - Flutter
+    - sdk_core_flutter
+  - sdk_pfl_flutter (0.0.1):
+    - Au10tixPassiveFaceLivenessKit (= 4.8.0)
+    - Au10tixPassiveFaceLivenessUI (= 4.8.0)
+    - Flutter
+    - sdk_core_flutter
+  - sdk_sdc_flutter (0.0.1):
+    - Au10tixLocalDataInferenceKit (= 4.8.0)
+    - Au10tixProofOfAddressUI (= 4.8.0)
+    - Au10tixSmartDocumentCaptureKit (= 4.8.0)
+    - Au10tixSmartDocumentCaptureUI (= 4.8.0)
+    - Flutter
+    - sdk_core_flutter
+  - sdk_vc_flutter (2.4.0):
+    - Au10tixVoiceConsentUI (= 4.8.0)
+    - Flutter
+    - sdk_core_flutter
+
+DEPENDENCIES:
+  - Au10tixSmartDocumentCaptureUI (= 4.8.0)
+  - Flutter (from `Flutter`)
+  - image_picker_ios (from `.symlinks/plugins/image_picker_ios/ios`)
+  - permission_handler_apple (from `.symlinks/plugins/permission_handler_apple/ios`)
+  - sdk_core_flutter (from `.symlinks/plugins/sdk_core_flutter/ios`)
+  - sdk_nfc_flutter (from `.symlinks/plugins/sdk_nfc_flutter/ios`)
+  - sdk_pfl_flutter (from `.symlinks/plugins/sdk_pfl_flutter/ios`)
+  - sdk_sdc_flutter (from `.symlinks/plugins/sdk_sdc_flutter/ios`)
+  - sdk_vc_flutter (from `.symlinks/plugins/sdk_vc_flutter/ios`)
+
+SPEC REPOS:
+  https://github.com/au10tixmobile/iOS_Artifacts_cocoapods_spec.git:
+    - Au10tixBaseUI
+    - Au10tixCore
+    - Au10tixDetectorManager
+    - Au10tixLocalDataInferenceKit
+    - Au10tixNFCPassportKit
+    - Au10tixNFCPassportUI
+    - Au10tixPassiveFaceLivenessKit
+    - Au10tixPassiveFaceLivenessUI
+    - Au10tixProofOfAddressUI
+    - Au10tixSmartDocumentCaptureKit
+    - Au10tixSmartDocumentCaptureUI
+    - Au10tixSourceManager
+    - Au10tixVoiceConsentUI
+  https://github.com/CocoaPods/Specs.git:
+    - OpenSSL-Universal
+
+EXTERNAL SOURCES:
+  Flutter:
+    :path: Flutter
+  image_picker_ios:
+    :path: ".symlinks/plugins/image_picker_ios/ios"
+  permission_handler_apple:
+    :path: ".symlinks/plugins/permission_handler_apple/ios"
+  sdk_core_flutter:
+    :path: ".symlinks/plugins/sdk_core_flutter/ios"
+  sdk_nfc_flutter:
+    :path: ".symlinks/plugins/sdk_nfc_flutter/ios"
+  sdk_pfl_flutter:
+    :path: ".symlinks/plugins/sdk_pfl_flutter/ios"
+  sdk_sdc_flutter:
+    :path: ".symlinks/plugins/sdk_sdc_flutter/ios"
+  sdk_vc_flutter:
+    :path: ".symlinks/plugins/sdk_vc_flutter/ios"
+
+SPEC CHECKSUMS:
+  Au10tixBaseUI: a6a2f82e7b6eac8fefb85cae3997c2071b472698
+  Au10tixCore: 6ce89e95aba89d7a2fcb418d95f1dec8ed9754f2
+  Au10tixDetectorManager: 199f4739c316b118c860fe77083c36543e8f55b3
+  Au10tixLocalDataInferenceKit: 72d2f9692e89f5b6fccf37b8d81fd704f7f38f2a
+  Au10tixNFCPassportKit: bf90ab33d1a225212352d522ef235bdcdcb0ca17
+  Au10tixNFCPassportUI: 9d7749da08f9e647d7099b6c12c9104941bfea37
+  Au10tixPassiveFaceLivenessKit: 20805efa005cf5f915420ddc851c26f06f94a688
+  Au10tixPassiveFaceLivenessUI: ddaf65471e02dd8b7a2c5085caf36590d270c97d
+  Au10tixProofOfAddressUI: c864164ba23f370f3d37c1b7bc9bfe3b989446e4
+  Au10tixSmartDocumentCaptureKit: d695b303224c6c4561a2c3bcf195a8a2cc81c0a6
+  Au10tixSmartDocumentCaptureUI: 998ef1238e3fec6aa0627d23cef4265269a55e35
+  Au10tixSourceManager: 2ddc53440ba6aa5b28b726c285c31278a2657bd0
+  Au10tixVoiceConsentUI: 1d94f66ed58caea3122adb7231a6ef415169b278
+  Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
+  image_picker_ios: 7fe1ff8e34c1790d6fff70a32484959f563a928a
+  OpenSSL-Universal: ca89c20240633a77c776082ba76b7d90f992bf77
+  permission_handler_apple: 4ed2196e43d0651e8ff7ca3483a069d469701f2d
+  sdk_core_flutter: 286e66129668cfb163a3bff47969508e27c5e9a5
+  sdk_nfc_flutter: a6aa8d34acd358c036042adc911c3ba4927641cd
+  sdk_pfl_flutter: 6244110818e4092ba162669dcc7ef6de98fae715
+  sdk_sdc_flutter: 5044c2ca8dad99660e3ec3dd08ed51d862c7938a
+  sdk_vc_flutter: 16184d9fd9663b7d090da680a70da184910d2f51
+
+PODFILE CHECKSUM: d4d7da1e68026b0a6dfa3303e50e495644af2e3b
+
+COCOAPODS: 1.16.2

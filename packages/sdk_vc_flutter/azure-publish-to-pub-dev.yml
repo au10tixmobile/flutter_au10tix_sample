@@ -1,0 +1,101 @@
+# Pipeline to publish Flutter SDK to pub.dev
+# Triggers on merge to production branch; also on v* tags
+#
+# Required variable group: MobileSDK (Pipelines → Library)
+#   PUB_CREDENTIALS_JSON  - GCP service account JSON key (secret)
+
+trigger:
+  branches:
+    include:
+    - refs/heads/production
+  tags:
+    include:
+    - v*
+
+pr: none
+
+name: $(date:yyyyMMdd)$(rev:.r)
+
+variables:
+- group: MobileSDK
+
+resources:
+  repositories:
+  - repository: self
+    type: git
+    ref: refs/heads/production
+
+stages:
+
+- stage: Validate
+  displayName: Validate Package
+  jobs:
+  - job: Validate
+    displayName: Lint & Dry Run
+    pool:
+      name: flutter-agent-pool
+    steps:
+    - checkout: self
+      clean: true
+
+    - script: flutter pub get
+      displayName: Get dependencies
+      workingDirectory: $(Build.SourcesDirectory)/packages/sdk_vc_flutter
+
+    - script: flutter analyze lib
+      displayName: Analyze
+      workingDirectory: $(Build.SourcesDirectory)/packages/sdk_vc_flutter
+
+    - script: |
+        echo "$(PUB_CREDENTIALS_JSON)" > "$(Agent.TempDirectory)/pub-credentials.json"
+        chmod 600 "$(Agent.TempDirectory)/pub-credentials.json"
+      displayName: Write pub credentials
+
+    - script: dart pub publish --dry-run
+      displayName: Dry-run publish
+      workingDirectory: $(Build.SourcesDirectory)/packages/sdk_vc_flutter
+      env:
+        GOOGLE_APPLICATION_CREDENTIALS: $(Agent.TempDirectory)/pub-credentials.json
+
+    - script: rm -f "$(Agent.TempDirectory)/pub-credentials.json"
+      displayName: Clean up credentials
+      condition: always()
+
+- stage: Publish
+  displayName: Publish to pub.dev
+  dependsOn: Validate
+  condition: >
+    and(
+      succeeded(),
+      or(
+        eq(variables['Build.SourceBranch'], 'refs/heads/production'),
+        startsWith(variables['Build.SourceBranch'], 'refs/tags/v')
+      )
+    )
+  jobs:
+  - job: PublishPackage
+    displayName: Publish Package
+    pool:
+      name: flutter-agent-pool
+    steps:
+    - checkout: self
+      clean: true
+
+    - script: flutter pub get
+      displayName: Get dependencies
+      workingDirectory: $(Build.SourcesDirectory)/packages/sdk_vc_flutter
+
+    - script: |
+        echo "$(PUB_CREDENTIALS_JSON)" > "$(Agent.TempDirectory)/pub-credentials.json"
+        chmod 600 "$(Agent.TempDirectory)/pub-credentials.json"
+      displayName: Write pub credentials
+
+    - script: dart pub publish --force
+      displayName: Publish to pub.dev
+      workingDirectory: $(Build.SourcesDirectory)/packages/sdk_vc_flutter
+      env:
+        GOOGLE_APPLICATION_CREDENTIALS: $(Agent.TempDirectory)/pub-credentials.json
+
+    - script: rm -f "$(Agent.TempDirectory)/pub-credentials.json"
+      displayName: Clean up credentials
+      condition: always()

@@ -1,0 +1,27 @@
+# Build artifacts
+build/
+example/build/
+example/ios/build/
+example/android/.gradle/
+example/android/build/
+example/android/build/reports/problems/problems-report.html
+
+# Example app lock file (committed but gitignored)
+example/pubspec.lock
+
+# Xcode artifacts
+**/*.xcworkspace/xcuserdata/
+**/*.xcodeproj/xcuserdata/
+**/*.xcodeproj/project.xcworkspace/xcuserdata/
+**/XCBuildData/
+**/PIFCache/
+
+# Dart/Flutter tooling
+.dart_tool/
+.packages
+**/.dart_tool/
+
+# CI/CD pipeline files
+azure-pipeline-pr-review.yml
+azure-publish-to-pub-dev.yml
+*.yml

@@ -1,0 +1,31 @@
+name: au10tix_flutter_sdk
+
+packages:
+  - packages/*
+  - sample
+
+sdkPath: auto
+
+command:
+  bootstrap:
+    usePubspecOverrides: true
+
+scripts:
+  analyze:
+    run: melos exec -- flutter analyze
+    description: Run flutter analyze across all packages
+
+  test:
+    run: melos exec -- flutter test
+    description: Run tests across all packages
+
+  format:
+    run: melos exec -- dart format .
+    description: Format all packages
+
+  publish:check:
+    run: melos exec -- dart pub publish --dry-run
+    description: Dry-run publish for all packages
+    packageFilters:
+      ignore:
+        - sample

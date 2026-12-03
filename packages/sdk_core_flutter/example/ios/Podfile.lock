@@ -1,0 +1,50 @@
+PODS:
+  - Au10tixBaseUI (4.6.0):
+    - Au10tixCore
+  - Au10tixCore (4.6.0)
+  - Au10tixDetectorManager (4.6.0):
+    - Au10tixCore
+  - Au10tixSourceManager (4.6.0):
+    - Au10tixCore
+  - Flutter (1.0.0)
+  - image_picker_ios (0.0.1):
+    - Flutter
+  - sdk_core_flutter (0.0.1):
+    - Au10tixBaseUI (= 4.6.0)
+    - Au10tixCore (= 4.6.0)
+    - Au10tixDetectorManager (= 4.6.0)
+    - Au10tixSourceManager (= 4.6.0)
+    - Flutter
+
+DEPENDENCIES:
+  - Flutter (from `Flutter`)
+  - image_picker_ios (from `.symlinks/plugins/image_picker_ios/ios`)
+  - sdk_core_flutter (from `.symlinks/plugins/sdk_core_flutter/ios`)
+
+SPEC REPOS:
+  https://github.com/au10tixmobile/iOS_Artifacts_cocoapods_spec.git:
+    - Au10tixBaseUI
+    - Au10tixCore
+    - Au10tixDetectorManager
+    - Au10tixSourceManager
+
+EXTERNAL SOURCES:
+  Flutter:
+    :path: Flutter
+  image_picker_ios:
+    :path: ".symlinks/plugins/image_picker_ios/ios"
+  sdk_core_flutter:
+    :path: ".symlinks/plugins/sdk_core_flutter/ios"
+
+SPEC CHECKSUMS:
+  Au10tixBaseUI: bcff7cdde7606198aec89fe6e5ad9d74dee49745
+  Au10tixCore: 9e72d5421cd43148817b587a775e147149914c05
+  Au10tixDetectorManager: c56032cb5db2c41ecb3fbba8704c8d5412775b25
+  Au10tixSourceManager: 57b8cd5b03ee4d4e78ce4784e83632ed60a73b66
+  Flutter: e0871f40cf51350855a761d2e70bf5af5b9b5de7
+  image_picker_ios: 7fe1ff8e34c1790d6fff70a32484959f563a928a
+  sdk_core_flutter: c897eb86ba2f4720b2af8b912bb83fdbab972bf0
+
+PODFILE CHECKSUM: 0f520aca5a9522988e8862cb778c7812565c0a30
+
+COCOAPODS: 1.16.2

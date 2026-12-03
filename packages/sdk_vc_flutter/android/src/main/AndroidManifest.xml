@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.au10tix.sdk_vc_flutter">
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="true" />
+
+    <application android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+        <activity android:name=".VCUIActivity" />
+        <activity android:name=".VSUIActivity" />
+        <activity android:name=".IDLivenessUIActivity" />
+    </application>
+</manifest>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Default dimensions -->
+    <dimen name="default_padding">16dp</dimen>
+    <dimen name="small_padding">8dp</dimen>
+    <dimen name="large_padding">24dp</dimen>
+    <dimen name="button_height">48dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+    
+    <!-- NFC specific dimensions -->
+    <dimen name="nfc_icon_size">64dp</dimen>
+    <dimen name="nfc_scan_area_size">200dp</dimen>
+</resources>

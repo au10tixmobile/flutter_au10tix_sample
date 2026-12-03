@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- Suppress Windows path escape warnings - these are false positives -->
+    <issue id="PropertyEscape" severity="ignore" />
+    
+    <!-- Other common lint suppressions for Flutter projects -->
+    <issue id="InvalidPackage" severity="ignore" />
+    <issue id="GradleDependency" severity="ignore" />
+    <issue id="NewerVersionAvailable" severity="ignore" />
+    
+    <!-- Ignore ML Kit and Google Play Services warnings -->
+    <issue id="UnsafeOptInUsageError" severity="ignore" />
+</lint>

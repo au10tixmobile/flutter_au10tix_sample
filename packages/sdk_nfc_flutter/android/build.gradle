@@ -1,0 +1,137 @@
+group = "com.au10tix.sdk_nfc_flutter"
+version = "1.0-SNAPSHOT"
+
+buildscript {
+    ext.kotlin_version = "1.8.21"
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath("com.android.tools.build:gradle:8.9.1")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version")
+    }
+}
+def azureArtifactsAccessToken = ""
+if (!project.findProperty('azureArtifactsGradleAccessToken')) {
+    if (System.getenv('AZUREARTIFACTSGRADLEACCESSTOKEN')) {
+        azureArtifactsAccessToken = System.getenv('AZUREARTIFACTSGRADLEACCESSTOKEN')
+    } else {
+        Properties properties = new Properties()
+        properties.load(project.rootProject.file('local.properties').newDataInputStream())
+        azureArtifactsAccessToken = properties.getProperty('azureArtifactsGradleAccessToken')
+    }
+} else {
+    azureArtifactsAccessToken = "${azureArtifactsGradleAccessToken}"
+}
+allprojects {
+    def localPropertiesFile = new File(rootProject.projectDir, "local.properties")
+    def properties = new Properties()
+
+    assert localPropertiesFile.exists()
+    localPropertiesFile.withReader("UTF-8") { reader -> properties.load(reader) }
+
+    def key = properties.getProperty("key")
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url 'https://pkgs.dev.azure.com/Au10tix-AD/_packaging/MobileFeed/maven/v1'
+            name 'MobileFeed'
+            credentials {
+                username "Au10tix-AD"
+                password System.getenv("AZURE_ARTIFACTS_ENV_ACCESS_TOKEN") ?: "${azureArtifactsAccessToken}"
+            }
+            authentication {
+                basic(BasicAuthentication)
+            }
+        }
+        maven {
+            url 'https://maven.pkg.github.com/au10tixmobile/android_artifacts'
+            credentials {
+                username ""
+                password key
+            }
+        }
+
+    }
+}
+
+apply plugin: "com.android.library"
+apply plugin: "kotlin-android"
+
+android {
+    namespace = "com.au10tix.sdk_nfc_flutter"
+
+    compileSdk = 36
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_11
+    }
+
+    buildFeatures {
+        // Ensure Android resources are enabled
+        androidResources = true
+    }
+    packagingOptions {
+        resources {
+            pickFirsts += ['META-INF/*']
+            // Don't exclude resources - we need them!
+            excludes -= ['**/*.xml', '**/*.png', '**/*.jpg']
+        }
+    }
+
+    sourceSets {
+        main.java.srcDirs += "src/main/kotlin"
+        test.java.srcDirs += "src/test/kotlin"
+    }
+
+
+    defaultConfig {
+        minSdk = 24
+    }
+
+    ext {
+        lifecycleVersion = '2.6.1'
+        au10Version = '4.8.0'
+    }
+
+    dependencies {
+        testImplementation("org.jetbrains.kotlin:kotlin-test")
+        testImplementation("org.mockito:mockito-core:5.0.0")
+
+        // AARs must be provided by the consuming app in android/app/libs/
+        def appLibsDir = "${rootProject.projectDir}/app/libs"
+        compileOnly(files("${appLibsDir}/NFC-release.aar"))
+        compileOnly(files("${appLibsDir}/NFC-UI-release.aar"))
+
+        implementation("com.au10tix.sdk:au10tix:$au10Version")
+
+
+        // Essential Android dependencies
+        implementation 'androidx.appcompat:appcompat:1.6.1'
+        implementation 'androidx.activity:activity-ktx:1.8.0'
+        implementation "androidx.lifecycle:lifecycle-common:$lifecycleVersion"
+
+        // ML Kit for text recognition (consolidated - use only Play Services version)
+        implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1")
+    }
+
+    testOptions {
+        unitTests.all {
+            useJUnitPlatform()
+
+            testLogging {
+               events "passed", "skipped", "failed", "standardOut", "standardError"
+               outputs.upToDateWhen {false}
+               showStandardStreams = true
+            }
+        }
+    }
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- NFC related strings -->
+    <string name="nfc_scanning">Scanning NFC...</string>
+    <string name="nfc_tap_passport">Tap your passport to the device</string>
+    <string name="nfc_reading">Reading passport data...</string>
+    <string name="nfc_authenticating">Authenticating...</string>
+    <string name="nfc_error">NFC Error occurred</string>
+    <string name="nfc_success">NFC scan successful</string>
+    
+    <!-- Common UI strings -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="retry">Retry</string>
+    <string name="close">Close</string>
+</resources>

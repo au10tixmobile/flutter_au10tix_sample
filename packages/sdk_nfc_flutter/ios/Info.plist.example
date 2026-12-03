@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- NFC Reader Usage Description (REQUIRED) -->
+    <key>NFCReaderUsageDescription</key>
+    <string>This app needs access to NFC to scan passports and ID documents</string>
+    
+    <!-- NFC Reader Session Formats (REQUIRED) -->
+    <key>com.apple.developer.nfc.readersession.formats</key>
+    <array>
+        <string>TAG</string>
+    </array>
+    
+    <!-- ISO7816 Application Identifiers for Passport (REQUIRED) -->
+    <key>com.apple.developer.nfc.readersession.iso7816.select-identifiers</key>
+    <array>
+        <string>A0000002471001</string> <!-- ICAO Passport Application -->
+    </array>
+    
+    <!-- Camera Usage Description (REQUIRED for MRZ scanning) -->
+    <key>NSCameraUsageDescription</key>
+    <string>This app needs camera access to scan the passport MRZ zone</string>
+    
+    <!-- Add these to your existing Info.plist -->
+</dict>
+</plist>

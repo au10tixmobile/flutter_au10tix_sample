@@ -1,0 +1,70 @@
+PODS:
+  - Au10tixBaseUI (4.6.0):
+    - Au10tixCore
+  - Au10tixCore (4.6.0)
+  - Au10tixDetectorManager (4.6.0):
+    - Au10tixCore
+  - Au10tixSourceManager (4.6.0):
+    - Au10tixCore
+  - Au10tixVoiceConsentUI (4.6.0):
+    - Au10tixBaseUI
+    - Au10tixCore
+    - Au10tixSourceManager
+  - Flutter (1.0.0)
+  - image_picker_ios (0.0.1):
+    - Flutter
+  - permission_handler_apple (9.3.0):
+    - Flutter
+  - sdk_core_flutter (0.0.1):
+    - Au10tixBaseUI (= 4.6.0)
+    - Au10tixCore (= 4.6.0)
+    - Au10tixDetectorManager (= 4.6.0)
+    - Au10tixSourceManager (= 4.6.0)
+    - Flutter
+  - sdk_vc_flutter (2.4.0):
+    - Au10tixVoiceConsentUI (= 4.6.0)
+    - Flutter
+    - sdk_core_flutter
+
+DEPENDENCIES:
+  - Flutter (from `Flutter`)
+  - image_picker_ios (from `.symlinks/plugins/image_picker_ios/ios`)
+  - permission_handler_apple (from `.symlinks/plugins/permission_handler_apple/ios`)
+  - sdk_core_flutter (from `.symlinks/plugins/sdk_core_flutter/ios`)
+  - sdk_vc_flutter (from `.symlinks/plugins/sdk_vc_flutter/ios`)
+
+SPEC REPOS:
+  https://github.com/au10tixmobile/iOS_Artifacts_cocoapods_spec.git:
+    - Au10tixBaseUI
+    - Au10tixCore
+    - Au10tixDetectorManager
+    - Au10tixSourceManager
+    - Au10tixVoiceConsentUI
+
+EXTERNAL SOURCES:
+  Flutter:
+    :path: Flutter
+  image_picker_ios:
+    :path: ".symlinks/plugins/image_picker_ios/ios"
+  permission_handler_apple:
+    :path: ".symlinks/plugins/permission_handler_apple/ios"
+  sdk_core_flutter:
+    :path: ".symlinks/plugins/sdk_core_flutter/ios"
+  sdk_vc_flutter:
+    :path: ".symlinks/plugins/sdk_vc_flutter/ios"
+
+SPEC CHECKSUMS:
+  Au10tixBaseUI: bcff7cdde7606198aec89fe6e5ad9d74dee49745
+  Au10tixCore: 9e72d5421cd43148817b587a775e147149914c05
+  Au10tixDetectorManager: c56032cb5db2c41ecb3fbba8704c8d5412775b25
+  Au10tixSourceManager: 57b8cd5b03ee4d4e78ce4784e83632ed60a73b66
+  Au10tixVoiceConsentUI: d92d2818294f78d7baa4f355362799cbab965054
+  Flutter: e0871f40cf51350855a761d2e70bf5af5b9b5de7
+  image_picker_ios: 7fe1ff8e34c1790d6fff70a32484959f563a928a
+  permission_handler_apple: 4ed2196e43d0651e8ff7ca3483a069d469701f2d
+  sdk_core_flutter: c897eb86ba2f4720b2af8b912bb83fdbab972bf0
+  sdk_vc_flutter: f4c4b66d8c04fd40568337672877f6af27198b23
+
+PODFILE CHECKSUM: 45f216e229d361be7d8ae5cc8fb5ac043bc0792d
+
+COCOAPODS: 1.16.2

@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.au10tix.sdk_sdc_flutter">
+    <application android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+        <activity android:name=".SDCUIActivity" />
+        <activity android:name=".POAUIActivity" />
+    </application>
+</manifest>

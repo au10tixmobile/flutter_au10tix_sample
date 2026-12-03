@@ -1,0 +1,86 @@
+PODS:
+  - Au10tixBaseUI (4.7.0):
+    - Au10tixCore
+  - Au10tixCore (4.7.0)
+  - Au10tixDetectorManager (4.7.0):
+    - Au10tixCore
+  - Au10tixLocalDataInferenceKit (4.7.1):
+    - Au10tixCore
+  - Au10tixProofOfAddressUI (4.7.1):
+    - Au10tixBaseUI
+    - Au10tixSmartDocumentCaptureKit
+  - Au10tixSmartDocumentCaptureKit (4.7.1):
+    - Au10tixCore
+    - Au10tixSourceManager
+  - Au10tixSmartDocumentCaptureUI (4.7.1):
+    - Au10tixBaseUI
+    - Au10tixSmartDocumentCaptureKit
+  - Au10tixSourceManager (4.7.0):
+    - Au10tixCore
+  - Flutter (1.0.0)
+  - image_picker_ios (0.0.1):
+    - Flutter
+  - permission_handler_apple (9.4.8):
+    - Flutter
+  - sdk_core_flutter (0.0.1):
+    - Au10tixBaseUI (= 4.7.0)
+    - Au10tixCore (= 4.7.0)
+    - Au10tixDetectorManager (= 4.7.0)
+    - Au10tixSourceManager (= 4.7.0)
+    - Flutter
+  - sdk_sdc_flutter (0.0.1):
+    - Au10tixLocalDataInferenceKit (= 4.7.1)
+    - Au10tixProofOfAddressUI (= 4.7.1)
+    - Au10tixSmartDocumentCaptureKit (= 4.7.1)
+    - Au10tixSmartDocumentCaptureUI (= 4.7.1)
+    - Flutter
+    - sdk_core_flutter
+
+DEPENDENCIES:
+  - Flutter (from `Flutter`)
+  - image_picker_ios (from `.symlinks/plugins/image_picker_ios/ios`)
+  - permission_handler_apple (from `.symlinks/plugins/permission_handler_apple/ios`)
+  - sdk_core_flutter (from `.symlinks/plugins/sdk_core_flutter/ios`)
+  - sdk_sdc_flutter (from `.symlinks/plugins/sdk_sdc_flutter/ios`)
+
+SPEC REPOS:
+  https://github.com/au10tixmobile/iOS_Artifacts_cocoapods_spec.git:
+    - Au10tixBaseUI
+    - Au10tixCore
+    - Au10tixDetectorManager
+    - Au10tixLocalDataInferenceKit
+    - Au10tixProofOfAddressUI
+    - Au10tixSmartDocumentCaptureKit
+    - Au10tixSmartDocumentCaptureUI
+    - Au10tixSourceManager
+
+EXTERNAL SOURCES:
+  Flutter:
+    :path: Flutter
+  image_picker_ios:
+    :path: ".symlinks/plugins/image_picker_ios/ios"
+  permission_handler_apple:
+    :path: ".symlinks/plugins/permission_handler_apple/ios"
+  sdk_core_flutter:
+    :path: ".symlinks/plugins/sdk_core_flutter/ios"
+  sdk_sdc_flutter:
+    :path: ".symlinks/plugins/sdk_sdc_flutter/ios"
+
+SPEC CHECKSUMS:
+  Au10tixBaseUI: 18856b1619c47e1a6e3e857b1c10b11429f2bf67
+  Au10tixCore: e76680ce90a2ad66d4c9a9806f37b3f381363b2f
+  Au10tixDetectorManager: 2f4fefee2ba068a8dfbbebd9dcff860469ce7d0f
+  Au10tixLocalDataInferenceKit: e916a1ef9cb306ea7fede01784c2fc07fd2a82d4
+  Au10tixProofOfAddressUI: 7047baed87f0f6865eaa3ab58690afb3c6a9ab25
+  Au10tixSmartDocumentCaptureKit: 4f73fa3d2437a87699938a9a228c840799383ba4
+  Au10tixSmartDocumentCaptureUI: 5087bf364cd609c67f1c15426e042eb2ebc36522
+  Au10tixSourceManager: 45830684108fd11a16b6128e3a076c04f5f75213
+  Flutter: e0871f40cf51350855a761d2e70bf5af5b9b5de7
+  image_picker_ios: 7fe1ff8e34c1790d6fff70a32484959f563a928a
+  permission_handler_apple: 92d754bbaa7361d436db2d6c3c1c2a0fdcec462e
+  sdk_core_flutter: c57ca9141b35a9e0e796c43bd4220838ff755a68
+  sdk_sdc_flutter: 78fb5f7355036d994915d3093f0df5e277437666
+
+PODFILE CHECKSUM: 78131752cd7149c57923808c3b91c69bbb77930a
+
+COCOAPODS: 1.16.2

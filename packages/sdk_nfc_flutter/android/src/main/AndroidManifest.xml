@@ -1,0 +1,31 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.au10tix.sdk_nfc_flutter">
+
+    <!-- NFC permissions -->
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-feature 
+        android:name="android.hardware.nfc"
+        android:required="true" />
+
+    <!-- Camera permissions for MRZ reading -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature 
+        android:name="android.hardware.camera"
+        android:required="true" />
+    <uses-feature 
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+
+    <application android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+        <!-- NFC Service for handling NFC intents -->
+        <service 
+            android:name="com.au10tix.nfc.NFCService"
+            android:enabled="true"
+            android:exported="false" />
+            
+        <!-- NFC UI Activity -->
+        <activity
+            android:name=".NFCUIActivity"
+            android:exported="false" />
+    </application>
+</manifest>

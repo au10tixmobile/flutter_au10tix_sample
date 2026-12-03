@@ -1,0 +1,85 @@
+group 'com.au10tix.sdk_sdc_flutter'
+version '1.0-SNAPSHOT'
+
+buildscript {
+    ext.kotlin_version = '1.8.21'
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.4.0'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+rootProject.allprojects {
+    def localPropertiesFile = new File(rootProject.projectDir, "local.properties")
+    def properties = new Properties()
+
+    assert localPropertiesFile.exists()
+    localPropertiesFile.withReader("UTF-8") { reader -> properties.load(reader) }
+
+    def key = properties.getProperty("key")
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url 'https://maven.pkg.github.com/au10tixmobile/android_artifacts'
+            credentials {
+                username ""
+                password key
+            }
+        }
+    }
+}
+
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+
+android {
+    if (project.android.hasProperty("namespace")) {
+        namespace 'com.au10tix.sdk_sdc_flutter'
+    }
+    compileSdkVersion 36
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    defaultConfig {
+        minSdkVersion 26
+    }
+}
+ext {
+    au10Version = '4.8.0'
+}
+configurations.all {
+//    exclude group: "com.google.ai.edge.litert", module: "litert-api"
+}
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.5.1'
+
+    // base SDC
+    implementation "com.au10tix.sdk:smart-document:$au10Version"
+    implementation 'com.google.android.gms:play-services-base:17.6.0'
+
+    // Local SDC
+    implementation "com.au10tix.sdk:local-infer:$au10Version"
+//    implementation 'org.tensorflow:tensorflow-lite:2.17.0'
+    implementation 'com.google.android.gms:play-services-base:17.6.0'
+    implementation 'com.google.android.gms:play-services-tflite-support:16.4.0'
+    implementation 'com.google.android.gms:play-services-tflite-gpu:16.4.0'
+    implementation 'com.google.android.gms:play-services-tflite-java:16.4.0'
+    implementation 'com.google.android.gms:play-services-tflite-acceleration-service:16.0.0-beta01'
+}

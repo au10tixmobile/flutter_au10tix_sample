@@ -1,0 +1,56 @@
+# PR Review Pipeline - Automated code reviews using Azure AI Foundry
+# Uses AI models via Azure AI Foundry for intelligent code review
+
+resources:
+  repositories:
+    - repository: templates
+      type: git
+      name: Au10tix/Devops_BuildTemplates
+      ref: refs/heads/main
+
+trigger: none  # Don't trigger on pushes
+
+pr:
+  autoCancel: true  # Cancel old builds when new commits pushed
+  branches:
+    include:
+      - master
+      - main
+      - develop  # Only trigger on PRs to base branches
+
+jobs:
+  - template: ai-pr-review/shared-pr-review.yml@templates
+    parameters:
+      # ===== DEFAULTS (no need to specify unless overriding) =====
+      # provider: 'openai'                    # AI provider: 'openai' (GPT) or 'anthropic' (Claude)
+      # azureFoundryDeployment: 'gpt-5.1-codex-mini'  # Model name (see examples below)
+      # reviewMode: 'incremental'             # Only review new changes since last review
+      # maxTokens: 4096                       # Max response length (increase for detailed reviews)
+
+      # ===== ACTIVE OVERRIDES =====
+      maxTokens: 8192  # Increased for detailed reviews with many line comments
+      fileExtensions: '\.(dart|yaml|yml|json)$'  # Flutter SDK file types
+
+      # ===== OPTIONAL OVERRIDES =====
+      # Uncomment and modify to override defaults:
+
+      # --- Example 1: Use Claude Sonnet 4.5 (balanced quality/cost) ---
+      # provider: 'anthropic'
+      # azureFoundryDeployment: 'claude-sonnet-4-5'
+
+      # --- Example 2: Use Claude Opus 4.5 (most capable) ---
+      # provider: 'anthropic'
+      # azureFoundryDeployment: 'claude-opus-4-5'
+
+      # --- Example 3: Use Claude Haiku (fast/cheap) ---
+      # provider: 'anthropic'
+      # azureFoundryDeployment: 'claude-haiku-4-5'
+
+      # --- Example 4: Use GPT-5.1-codex (full, not mini) ---
+      # azureFoundryDeployment: 'gpt-5.1-codex'
+
+      # --- Example 5: Add team-specific review guidelines ---
+      # customPromptGuidelines: 'Focus on Flutter Video Call SDK patterns, Dart best practices, WebRTC integration, and real-time communication. Pay special attention to network handling, call state management, and proper resource cleanup.'
+
+      # --- Example 6: Customize file types to review ---
+      # fileExtensions: '\.(dart|yaml|yml|json)$'
